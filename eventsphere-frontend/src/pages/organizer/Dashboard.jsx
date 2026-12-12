@@ -355,6 +355,12 @@ export default function OrganizerDashboard() {
                     <option>Education</option>
                     <option>Business</option>
                     <option>Health</option>
+                    <option> Real Estate</option>
+                    <option> Automobile</option>
+                    <option> Travel & Tourism</option>
+                    <option> Energy</option>
+                    <option> Gaming</option>
+                    <option> Art & Culture</option>
                   </select>
                 </div>
                 <div>
