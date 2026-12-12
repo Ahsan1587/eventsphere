@@ -1,0 +1,14 @@
+const express = require("express");
+const router = express.Router();
+const { protect, authorize } = require("../middleware/auth");
+const c = require("../controllers/sessionController");
+router.post("/expo/:expoId", protect, authorize("admin", "organizer"), c.createSession);
+router.get("/expo/:expoId", c.getExpoSessions);
+router.patch("/:sessionId", protect, authorize("admin", "organizer"), c.updateSession);
+router.delete("/:sessionId", protect, authorize("admin", "organizer"), c.deleteSession);
+router.post("/:sessionId/register", protect, authorize("attendee", "exhibitor"), c.registerSession);
+router.patch("/:sessionId/cancel", protect, authorize("attendee", "exhibitor"), c.cancelSessionRegistration);
+router.get("/my/registrations", protect, authorize("attendee", "exhibitor"), c.getMySessionRegistrations);
+router.post("/:sessionId/bookmark", protect, authorize("attendee", "exhibitor"), c.toggleBookmark);
+router.get("/my/bookmarks", protect, authorize("attendee", "exhibitor"), c.getMyBookmarks);
+module.exports = router;

@@ -1,0 +1,13 @@
+const express = require("express");
+const router = express.Router();
+const { protect, authorize, optionalProtect } = require("../middleware/auth");
+const c = require("../controllers/boothController");
+router.post("/expo/:expoId", protect, authorize("admin", "organizer"), c.createBooth);
+router.get("/expo/:expoId", c.getExpoBooths);
+router.get("/:boothId", optionalProtect, c.getBoothById);
+router.patch("/:boothId", protect, authorize("admin", "organizer"), c.updateBooth);
+router.delete("/:boothId", protect, authorize("admin", "organizer"), c.deleteBooth);
+router.patch("/:boothId/reserve", protect, authorize("exhibitor"), c.reserveBooth);
+router.patch("/:boothId/release", protect, authorize("admin", "organizer"), c.releaseBooth);
+router.post("/:boothId/visit", protect, authorize("attendee"), c.visitBooth);
+module.exports = router;
