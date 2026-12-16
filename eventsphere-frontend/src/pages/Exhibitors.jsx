@@ -15,7 +15,8 @@ export default function Exhibitors() {
     const map = {};
     for (const x of exhibitors) {
       try {
-        const pr = await api.get(`/exhibitors/${x._id}/products`);
+        const exhibitorUserId = x.exhibitor?._id || x.exhibitor || x._id;
+        const pr = await api.get(`/exhibitors/${exhibitorUserId}/products`);
         map[x._id] = pr.data.products || [];
       } catch {
         map[x._id] = [];
