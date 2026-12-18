@@ -163,6 +163,9 @@ export default function Login() {
               </button>
             </div>
           </div>
+          <p style={{ marginTop: 10, textAlign: "right" }}>
+            <Link to="/forgot-password">Forgot Password?</Link>
+          </p>
           <button
             className="btn"
             style={{ width: "100%", padding: 12, marginTop: 18 }}
