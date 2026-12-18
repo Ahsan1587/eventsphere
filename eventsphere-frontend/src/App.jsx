@@ -9,6 +9,7 @@ import ExpoDetail from "./pages/ExpoDetail";
 import Exhibitors from "./pages/Exhibitors";
 import Login from "./pages/Login";
 import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import Register from "./pages/Register";
 import AttendeeDashboard from "./pages/attendee/Dashboard";
 import ExhibitorDashboard from "./pages/exhibitor/Dashboard";
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="/exhibitors" element={<Exhibitors />} />
             <Route path="/login" element={<Login />} />
             <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/register" element={<Register />} />
             <Route
               path="/attendee"

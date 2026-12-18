@@ -1,16 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import api from "../api/api";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
-  const [resetToken, setResetToken] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [showPass, setShowPass] = useState(false);
   const [err, setErr] = useState("");
   const [msg, setMsg] = useState("");
-  const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
 
   const inp = {
     width: "100%",
@@ -33,38 +29,16 @@ export default function ForgotPassword() {
     e.preventDefault();
     setErr("");
     setMsg("");
+    setLoading(true);
     try {
       const r = await api.post("/auth/forgot-password", { email });
-      const token = r.data.resetToken;
-      if (!token) {
-        setErr("Email not found. Please check your email.");
-        return;
-      }
-      setResetToken(token);
-      setMsg("Email verified. Now set your new password.");
+      setMsg(
+        r.data.message || "If this email exists, reset link has been sent",
+      );
     } catch (ex) {
       setErr(ex.response?.data?.message || "Forgot password failed");
-    }
-  };
-
-  const submitReset = async (e) => {
-    e.preventDefault();
-    setErr("");
-    setMsg("");
-    if (newPassword.length < 8) {
-      setErr("Password must be at least 8 characters");
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setErr("New password and confirm password do not match");
-      return;
-    }
-    try {
-      await api.post("/auth/reset-password", { resetToken, newPassword });
-      setMsg("Password reset successfully. Redirecting to login...");
-      setTimeout(() => navigate("/login"), 1500);
-    } catch (ex) {
-      setErr(ex.response?.data?.message || "Reset password failed");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -110,6 +84,9 @@ export default function ForgotPassword() {
 
         <div style={{ flex: "1 1 360px", padding: 28 }}>
           <h2 style={{ margin: "0 0 6px" }}>Forgot Password</h2>
+          <p className="muted" style={{ marginTop: 0 }}>
+            Enter your registered email. We will send you a password reset link.
+          </p>
           {err && <div className="alert">{err}</div>}
           {msg && (
             <div
@@ -126,73 +103,24 @@ export default function ForgotPassword() {
             </div>
           )}
 
-          {!resetToken ? (
-            <form onSubmit={submitEmail}>
-              <div>
-                <label style={lbl}>Email</label>
-                <input
-                  style={inp}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
-              <button
-                className="btn"
-                style={{ width: "100%", padding: 12, marginTop: 18 }}
-              >
-                Verify Email
-              </button>
-            </form>
-          ) : (
-            <form onSubmit={submitReset}>
-              <div>
-                <label style={lbl}>New Password</label>
-                <div style={{ position: "relative" }}>
-                  <input
-                    style={{ ...inp, paddingRight: 44 }}
-                    type={showPass ? "text" : "password"}
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    required
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPass(!showPass)}
-                    style={{
-                      position: "absolute",
-                      right: 8,
-                      top: "50%",
-                      transform: "translateY(-50%)",
-                      border: "none",
-                      background: "none",
-                      cursor: "pointer",
-                      fontSize: 18,
-                    }}
-                    title={showPass ? "Hide Password" : "Show Password"}
-                  >
-                    {showPass ? "🙈" : "👁"}
-                  </button>
-                </div>
-              </div>
-              <div style={{ marginTop: 14 }}>
-                <label style={lbl}>Confirm Password</label>
-                <input
-                  style={inp}
-                  type={showPass ? "text" : "password"}
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  required
-                />
-              </div>
-              <button
-                className="btn"
-                style={{ width: "100%", padding: 12, marginTop: 18 }}
-              >
-                Reset Password
-              </button>
-            </form>
-          )}
+          <form onSubmit={submitEmail}>
+            <div>
+              <label style={lbl}>Email</label>
+              <input
+                style={inp}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+            <button
+              className="btn"
+              style={{ width: "100%", padding: 12, marginTop: 18 }}
+              disabled={loading}
+            >
+              {loading ? "Sending..." : "Send Reset Link"}
+            </button>
+          </form>
 
           <p className="muted" style={{ marginTop: 14, textAlign: "center" }}>
             Remember password? <Link to="/login">Login here</Link>
