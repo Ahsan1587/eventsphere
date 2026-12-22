@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
   const goDashboard = () => {
     if (!user) return navigate("/login");
     if (user.role === "admin") return navigate("/admin");
@@ -10,11 +12,65 @@ export default function Navbar() {
     if (user.role === "exhibitor") return navigate("/exhibitor");
     return navigate("/attendee");
   };
-  return <header className="navbar"><div className="container">
-    <Link to="/" className="logo">Event<span>Sphere</span></Link>
-    <nav className="nav-links">
-      <Link to="/">Home</Link><Link to="/expos">Expos</Link><Link to="/exhibitors">Exhibitors</Link>
-      {user ? <><button className="btn" onClick={goDashboard}>Dashboard</button><span>Hi, {user.name}</span><button className="btn-outline" onClick={() => { logout(); navigate("/"); }}>Logout</button></> : <><Link to="/login">Login</Link><Link to="/register" className="btn">Register</Link></>}
-    </nav>
-  </div></header>;
+  const close = () => setOpen(false);
+  return (
+    <header className="navbar">
+      <div className="container">
+        <Link to="/" className="logo" onClick={close}>
+          Event<span>Sphere</span>
+        </Link>
+        <button
+          className="nav-toggle"
+          onClick={() => setOpen(!open)}
+          aria-label="Menu"
+        >
+          {open ? "✕" : "☰"}
+        </button>
+        <nav className={open ? "nav-links open" : "nav-links"}>
+          <Link to="/" onClick={close}>
+            Home
+          </Link>
+          <Link to="/expos" onClick={close}>
+            Expos
+          </Link>
+          <Link to="/exhibitors" onClick={close}>
+            Exhibitors
+          </Link>
+          {user ? (
+            <>
+              <button
+                className="btn"
+                onClick={() => {
+                  close();
+                  goDashboard();
+                }}
+              >
+                Dashboard
+              </button>
+              <span className="nav-user">Hi, {user.name}</span>
+              <button
+                className="btn-outline"
+                onClick={() => {
+                  close();
+                  logout();
+                  navigate("/");
+                }}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" onClick={close}>
+                Login
+              </Link>
+              <Link to="/register" className="btn" onClick={close}>
+                Register
+              </Link>
+            </>
+          )}
+        </nav>
+      </div>
+    </header>
+  );
 }
