@@ -1724,3 +1724,127 @@ a.admin-stat {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Organizer dashboard UI ===== */
+.dh-banner {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.dh-expo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.dh-expo img {
+  width: 100px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.dh-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.dh-actions .te-btn {
+  margin-top: 0;
+}
+
+/* ===== Forgot / Reset Password UI ===== */
+.fp-wrap {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 0;
+}
+.fp-card {
+  display: flex;
+  max-width: 820px;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+  background: #fff;
+}
+.fp-side {
+  flex: 1 1 340px;
+  background: linear-gradient(160deg, #0b1226, #3d0a18);
+  color: #fff;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.fp-side h2 {
+  font-size: 28px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.fp-side h2 span {
+  color: #f82249;
+}
+.fp-side p {
+  color: #dbe4f0;
+}
+.fp-main {
+  flex: 1 1 360px;
+  padding: 32px;
+}
+.fp-main h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+.fp-main h2 span {
+  color: #f82249;
+}
+.fp-form {
+  padding: 18px 0 0;
+}
+.fp-success {
+  background: #16a34a;
+  color: #fff;
+  padding: 11px 13px;
+  border-radius: 10px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.fp-link {
+  margin-top: 16px;
+  text-align: center;
+}
+.fp-link a {
+  color: #f82249;
+  font-weight: 700;
+}
+.fp-pass {
+  position: relative;
+}
+.fp-pass input {
+  padding-right: 46px;
+}
+.fp-pass button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 18px;
+}
+@media (max-width: 700px) {
+  .fp-card {
+    flex-direction: column;
+  }
+  .fp-side {
+    padding: 24px;
+  }
+  .fp-main {
+    padding: 24px;
+  }
+}

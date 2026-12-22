@@ -217,268 +217,190 @@ export default function OrganizerDashboard() {
       show(er.response?.data?.message || "Review failed", "error");
     }
   };
-  const inp = {
-    width: "100%",
-    padding: "11px 12px",
-    border: "1px solid #e2e8f0",
-    borderRadius: 10,
-    fontSize: 14,
-    background: "#f8fafc",
-    outline: "none",
-  };
-  const lbl = {
-    fontSize: 13,
-    fontWeight: 600,
-    marginBottom: 6,
-    display: "block",
-    color: "#334155",
-  };
-  const grid2 = { display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 };
   const pendingApps = apps.filter((a) => a.status === "pending").length;
   return (
-    <div className="container section">
+    <div className="admin-shell">
       <Toast msg={toast.msg} type={toast.type} />
-      <div
-        style={{
-          background: "linear-gradient(120deg,#0f172a,#b45309)",
-          color: "#fff",
-          borderRadius: 18,
-          padding: 24,
-          display: "flex",
-          justifyContent: "space-between",
-          gap: 16,
-          flexWrap: "wrap",
-          alignItems: "center",
-        }}
-      >
-        <div>
-          <h2 style={{ margin: 0, fontSize: 26 }}>Organizer Dashboard</h2>
-          <p style={{ color: "#e2e8f0", margin: "6px 0 0" }}>
-            Welcome, {user?.name} • Apne Expos manage karo
-          </p>
+      <aside className="admin-sidebar">
+        <div className="admin-brand">
+          Event<span>Sphere</span>
         </div>
-        <div style={{ display: "flex", gap: 12 }}>
-          <div
-            style={{
-              background: "rgba(255,255,255,.15)",
-              padding: "10px 16px",
-              borderRadius: 12,
-              textAlign: "center",
-            }}
-          >
-            <b style={{ fontSize: 20 }}>🎪 {expos.length}</b>
-            <br />
-            <small>My Expos</small>
+        <p className="admin-menu-title">ORGANIZER MENU</p>
+        <Link to="/organizer" className="admin-link active">
+          <span>🎪 My Expos</span>
+          <span className="admin-count">{expos.length}</span>
+        </Link>
+        <Link to="/expos" className="admin-link">
+          <span>🌐 All Expos</span>
+        </Link>
+        <Link to="/messages" className="admin-link">
+          <span>💬 Messages</span>
+        </Link>
+        <button className="admin-link" onClick={load}>
+          <span>🔄 Refresh Data</span>
+        </button>
+      </aside>
+      <div className="admin-main">
+        <div className="admin-topbar">
+          <div>
+            <h2>Organizer Dashboard</h2>
+            <p className="muted">
+              Welcome, {user?.name} • Apne Expos manage karo
+            </p>
           </div>
-          <div
-            style={{
-              background: "rgba(255,255,255,.15)",
-              padding: "10px 16px",
-              borderRadius: 12,
-              textAlign: "center",
-            }}
-          >
-            <b style={{ fontSize: 20 }}>📋 {apps.length}</b>
-            <br />
-            <small>Applications • Pending: {pendingApps}</small>
-          </div>
-          <div
-            style={{
-              background: "rgba(255,255,255,.15)",
-              padding: "10px 16px",
-              borderRadius: 12,
-              textAlign: "center",
-            }}
-          >
-            <b style={{ fontSize: 20 }}>🎤 {speakersList.length}</b>
-            <br />
-            <small>Speakers</small>
-          </div>
-        </div>
-      </div>
-      <div className="dash" style={{ marginTop: 16 }}>
-        <div className="sidebar">
-          <Link to="/organizer" className="active">
-            My Expos
+          <Link to="/expos" className="te-btn small">
+            All Expos →
           </Link>
-          <Link to="/expos">All Expos</Link>
-          <Link to="/messages">Messages</Link>
         </div>
-        <div>
-          <div className="box" style={{ borderTop: "4px solid #f59e0b" }}>
+        <div className="admin-stats">
+          <div className="admin-stat navy">
+            <b>{expos.length}</b>
+            <p>🎪 My Expos</p>
+          </div>
+          <div className="admin-stat red2">
+            <b>{apps.length}</b>
+            <p>📋 Applications</p>
+          </div>
+          <div className="admin-stat navy2">
+            <b>{speakersList.length}</b>
+            <p>🎤 Speakers</p>
+          </div>
+          <div className="admin-stat red">
+            <b>{pendingApps}</b>
+            <p>⏳ Pending Applications</p>
+          </div>
+        </div>
+        <div className="fb-card" style={{ marginBottom: 18 }}>
+          <div className="fb-card-head">
             <h3>✨ Create New Expo</h3>
-            <form onSubmit={create} style={{ marginTop: 12 }}>
+          </div>
+          <form onSubmit={create} className="fb-form">
+            <div>
+              <label>Title *</label>
+              <input
+                value={form.title}
+                onChange={(e) => setForm({ ...form, title: e.target.value })}
+                required
+              />
+            </div>
+            <div>
+              <label>Description *</label>
+              <textarea
+                value={form.description}
+                onChange={(e) =>
+                  setForm({ ...form, description: e.target.value })
+                }
+                required
+              />
+            </div>
+            <div className="dh-grid">
               <div>
-                <label style={lbl}>Title *</label>
+                <label>Location *</label>
                 <input
-                  style={inp}
-                  value={form.title}
-                  onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  required
-                />
-              </div>
-              <div style={{ marginTop: 12 }}>
-                <label style={lbl}>Description *</label>
-                <textarea
-                  style={{ ...inp, minHeight: 80 }}
-                  value={form.description}
+                  value={form.location}
                   onChange={(e) =>
-                    setForm({ ...form, description: e.target.value })
+                    setForm({ ...form, location: e.target.value })
                   }
                   required
                 />
               </div>
-              <div style={{ ...grid2, marginTop: 12 }}>
-                <div>
-                  <label style={lbl}>Location *</label>
-                  <input
-                    style={inp}
-                    value={form.location}
-                    onChange={(e) =>
-                      setForm({ ...form, location: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>Category *</label>
-                  <select
-                    style={inp}
-                    value={form.category}
-                    onChange={(e) =>
-                      setForm({ ...form, category: e.target.value })
-                    }
-                  >
-                    <option>Technology</option>
-                    <option>Fashion</option>
-                    <option>Food</option>
-                    <option>Education</option>
-                    <option>Business</option>
-                    <option>Health</option>
-                    <option> Real Estate</option>
-                    <option> Automobile</option>
-                    <option> Travel & Tourism</option>
-                    <option> Energy</option>
-                    <option> Gaming</option>
-                    <option> Art & Culture</option>
-                  </select>
-                </div>
-                <div>
-                  <label style={lbl}>Start Date *</label>
-                  <input
-                    style={inp}
-                    type="date"
-                    value={form.startDate}
-                    onChange={(e) =>
-                      setForm({ ...form, startDate: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>End Date *</label>
-                  <input
-                    style={inp}
-                    type="date"
-                    value={form.endDate}
-                    onChange={(e) =>
-                      setForm({ ...form, endDate: e.target.value })
-                    }
-                    required
-                  />
-                </div>
+              <div>
+                <label>Category *</label>
+                <select
+                  value={form.category}
+                  onChange={(e) =>
+                    setForm({ ...form, category: e.target.value })
+                  }
+                >
+                  <option>Technology</option>
+                  <option>Fashion</option>
+                  <option>Food</option>
+                  <option>Education</option>
+                  <option>Business</option>
+                  <option>Health</option>
+                  <option> Real Estate</option>
+                  <option> Automobile</option>
+                  <option> Travel & Tourism</option>
+                  <option> Energy</option>
+                  <option> Gaming</option>
+                  <option> Art & Culture</option>
+                </select>
               </div>
-              <div
-                style={{
-                  marginTop: 12,
-                  background: "#f8fafc",
-                  padding: 14,
-                  borderRadius: 12,
-                }}
-              >
-                <label style={lbl}>
-                  Banner Image — Upload from Computer (Cloudinary)
-                </label>
-                <input type="file" accept="image/*" onChange={onBannerFile} />
-                {(bannerPreview || form.bannerImage) && (
-                  <img
-                    src={bannerPreview || form.bannerImage}
-                    alt="preview"
-                    style={{
-                      width: "100%",
-                      height: 180,
-                      objectFit: "cover",
-                      borderRadius: 10,
-                      marginTop: 10,
-                    }}
-                  />
-                )}
-              </div>
-              <div style={{ marginTop: 12 }}>
-                <label style={lbl}>Ya Banner Image Link</label>
+              <div>
+                <label>Start Date *</label>
                 <input
-                  style={inp}
-                  value={form.bannerImage}
-                  onChange={(e) => {
-                    setForm({ ...form, bannerImage: e.target.value });
-                    setBannerFile(null);
-                    setBannerPreview("");
-                  }}
+                  type="date"
+                  value={form.startDate}
+                  onChange={(e) =>
+                    setForm({ ...form, startDate: e.target.value })
+                  }
+                  required
                 />
               </div>
-              <button
-                className="btn"
-                style={{ marginTop: 14, width: "100%", padding: 12 }}
-              >
-                Create Expo
-              </button>
-            </form>
+              <div>
+                <label>End Date *</label>
+                <input
+                  type="date"
+                  value={form.endDate}
+                  onChange={(e) =>
+                    setForm({ ...form, endDate: e.target.value })
+                  }
+                  required
+                />
+              </div>
+            </div>
+            <div className="dh-upload inner">
+              <label>Banner Image — Upload from Computer (Cloudinary)</label>
+              <input type="file" accept="image/*" onChange={onBannerFile} />
+              {(bannerPreview || form.bannerImage) && (
+                <img
+                  src={bannerPreview || form.bannerImage}
+                  alt="preview"
+                  className="dh-banner"
+                />
+              )}
+            </div>
+            <div>
+              <label>Ya Banner Image Link</label>
+              <input
+                value={form.bannerImage}
+                onChange={(e) => {
+                  setForm({ ...form, bannerImage: e.target.value });
+                  setBannerFile(null);
+                  setBannerPreview("");
+                }}
+              />
+            </div>
+            <button className="te-btn ex-full">Create Expo</button>
+          </form>
+        </div>
+        <div className="fb-card" style={{ marginBottom: 18 }}>
+          <div className="fb-card-head">
+            <h3>📋 My Expos</h3>
+            <span className="msg-count">{expos.length}</span>
           </div>
-          <div className="box" style={{ borderTop: "4px solid #3b82f6" }}>
-            <h3>📋 My Expos ({expos.length})</h3>
-            <div style={{ marginTop: 12 }}>
-              <label style={lbl}>
-                Select Expo — Speaker / Session / Booth isi ke liye add hoga
-              </label>
-              <select
-                style={inp}
-                value={selectedExpo}
-                onChange={(e) => setSelectedExpo(e.target.value)}
-              >
-                {expos.map((e) => (
-                  <option key={e._id} value={e._id}>
-                    {e.title} - {e.status}
-                  </option>
-                ))}
-              </select>
+          <div className="ex-body">
+            <div className="fb-form" style={{ padding: 0 }}>
+              <div>
+                <label>
+                  Select Expo — Speaker / Session / Booth isi ke liye add hoga
+                </label>
+                <select
+                  value={selectedExpo}
+                  onChange={(e) => setSelectedExpo(e.target.value)}
+                >
+                  {expos.map((e) => (
+                    <option key={e._id} value={e._id}>
+                      {e.title} - {e.status}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
             {expos.map((e) => (
-              <div
-                key={e._id}
-                style={{
-                  padding: "12px 0",
-                  borderBottom: "1px solid #eee",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  gap: 10,
-                  alignItems: "center",
-                }}
-              >
-                <span
-                  style={{ display: "flex", gap: 12, alignItems: "center" }}
-                >
-                  {e.bannerImage && (
-                    <img
-                      src={e.bannerImage}
-                      style={{
-                        width: 100,
-                        height: 60,
-                        objectFit: "cover",
-                        borderRadius: 8,
-                      }}
-                      alt=""
-                    />
-                  )}
+              <div key={e._id} className="admin-row">
+                <span className="dh-expo">
+                  {e.bannerImage && <img src={e.bannerImage} alt="" />}
                   <span>
                     <b>{e.title}</b> — <span className="badge">{e.status}</span>
                     <br />
@@ -487,24 +409,20 @@ export default function OrganizerDashboard() {
                     </small>
                   </span>
                 </span>
-                <span
-                  className="expo-actions"
-                  style={{ display: "flex", gap: 8, flexWrap: "wrap" }}
-                >
+                <span className="dh-actions">
                   <Link to={`/expos/${e._id}`} className="btn-dark">
                     View →
                   </Link>
                   {e.status !== "published" ? (
                     <button
-                      className="btn"
+                      className="te-btn small"
                       onClick={() => setStatus(e._id, "published")}
                     >
                       Publish
                     </button>
                   ) : (
                     <button
-                      className="btn-outline"
-                      style={{ color: "#111", borderColor: "#111" }}
+                      className="btn-dark"
                       onClick={() => setStatus(e._id, "draft")}
                     >
                       Unpublish
@@ -514,267 +432,234 @@ export default function OrganizerDashboard() {
               </div>
             ))}
             {expos.length === 0 && (
-              <div
-                style={{
-                  background: "#f8fafc",
-                  padding: 14,
-                  borderRadius: 12,
-                  marginTop: 8,
-                }}
-              >
+              <div className="page-empty" style={{ textAlign: "left" }}>
                 <b>No expos yet</b>
-                <p
-                  className="muted"
-                  style={{ fontSize: 13, margin: "6px 0 0" }}
-                >
+                <p className="muted">
                   Upar se pehla Expo banao, phir yahan dikhega.
                 </p>
               </div>
             )}
           </div>
-          <div className="box" style={{ borderTop: "4px solid #22c55e" }}>
-            <h3>🎤 Add Speaker ({speakersList.length})</h3>
-            <form onSubmit={addSpeaker} style={{ marginTop: 12 }}>
-              <div style={grid2}>
-                <div>
-                  <label style={lbl}>Speaker Name *</label>
-                  <input
-                    style={inp}
-                    value={speaker.name}
-                    onChange={(e) =>
-                      setSpeaker({ ...speaker, name: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>Expertise *</label>
-                  <input
-                    style={inp}
-                    value={speaker.expertise}
-                    onChange={(e) =>
-                      setSpeaker({ ...speaker, expertise: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-              </div>
-              <div style={{ marginTop: 12 }}>
-                <label style={lbl}>Bio *</label>
-                <textarea
-                  style={{ ...inp, minHeight: 70 }}
-                  value={speaker.bio}
+        </div>
+        <div className="fb-card" style={{ marginBottom: 18 }}>
+          <div className="fb-card-head">
+            <h3>🎤 Add Speaker</h3>
+            <span className="msg-count">{speakersList.length}</span>
+          </div>
+          <form onSubmit={addSpeaker} className="fb-form">
+            <div className="dh-grid">
+              <div>
+                <label>Speaker Name *</label>
+                <input
+                  value={speaker.name}
                   onChange={(e) =>
-                    setSpeaker({ ...speaker, bio: e.target.value })
+                    setSpeaker({ ...speaker, name: e.target.value })
                   }
                   required
                 />
               </div>
-              <div style={{ marginTop: 12 }}>
-                <label style={lbl}>Email</label>
+              <div>
+                <label>Expertise *</label>
                 <input
-                  style={inp}
-                  value={speaker.email}
+                  value={speaker.expertise}
                   onChange={(e) =>
-                    setSpeaker({ ...speaker, email: e.target.value })
+                    setSpeaker({ ...speaker, expertise: e.target.value })
                   }
+                  required
                 />
               </div>
-              <button
-                className="btn"
-                style={{ marginTop: 12, width: "100%", padding: 12 }}
-              >
-                Add Speaker
-              </button>
-            </form>
-            {speakersList.length > 0 && (
-              <div style={{ marginTop: 12 }}>
-                <b>Speakers in Selected Expo:</b>
-                {speakersList.map((s) => (
-                  <p key={s._id} style={{ margin: "6px 0" }}>
-                    • <b>{s.name}</b> — {s.expertise}
-                  </p>
-                ))}
-              </div>
-            )}
-          </div>
-          <div className="box" style={{ borderTop: "4px solid #a855f7" }}>
+            </div>
+            <div>
+              <label>Bio *</label>
+              <textarea
+                value={speaker.bio}
+                onChange={(e) =>
+                  setSpeaker({ ...speaker, bio: e.target.value })
+                }
+                required
+              />
+            </div>
+            <div>
+              <label>Email</label>
+              <input
+                value={speaker.email}
+                onChange={(e) =>
+                  setSpeaker({ ...speaker, email: e.target.value })
+                }
+              />
+            </div>
+            <button className="te-btn ex-full">Add Speaker</button>
+          </form>
+          {speakersList.length > 0 && (
+            <div className="ex-body" style={{ paddingTop: 0 }}>
+              <b>Speakers in Selected Expo:</b>
+              {speakersList.map((s) => (
+                <p key={s._id} style={{ margin: "6px 0" }}>
+                  • <b>{s.name}</b> — {s.expertise}
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="fb-card" style={{ marginBottom: 18 }}>
+          <div className="fb-card-head">
             <h3>📅 Add Session / Workshop</h3>
+          </div>
+          <form onSubmit={addSession} className="fb-form">
             <p className="muted" style={{ fontSize: 13 }}>
               Session add karte hi Registered Attendees ko Notification jayegi.
             </p>
-            <form onSubmit={addSession} style={{ marginTop: 12 }}>
+            <div>
+              <label>Session Title *</label>
+              <input
+                value={session.title}
+                onChange={(e) =>
+                  setSession({ ...session, title: e.target.value })
+                }
+                required
+              />
+            </div>
+            <div>
+              <label>Description *</label>
+              <textarea
+                value={session.description}
+                onChange={(e) =>
+                  setSession({ ...session, description: e.target.value })
+                }
+                required
+              />
+            </div>
+            <div className="dh-grid">
               <div>
-                <label style={lbl}>Session Title *</label>
+                <label>Type</label>
+                <select
+                  value={session.type}
+                  onChange={(e) =>
+                    setSession({ ...session, type: e.target.value })
+                  }
+                >
+                  <option value="workshop">Workshop</option>
+                  <option value="session">Session</option>
+                </select>
+              </div>
+              <div>
+                <label>Speaker</label>
+                <select
+                  value={session.speakerId}
+                  onChange={(e) =>
+                    setSession({ ...session, speakerId: e.target.value })
+                  }
+                >
+                  <option value="">No Speaker</option>
+                  {speakersList.map((sp) => (
+                    <option key={sp._id} value={sp._id}>
+                      {sp.name} - {sp.expertise}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label>Location</label>
                 <input
-                  style={inp}
-                  value={session.title}
+                  value={session.location}
                   onChange={(e) =>
-                    setSession({ ...session, title: e.target.value })
+                    setSession({ ...session, location: e.target.value })
+                  }
+                />
+              </div>
+              <div>
+                <label>Capacity</label>
+                <input
+                  type="number"
+                  value={session.capacity}
+                  onChange={(e) =>
+                    setSession({ ...session, capacity: e.target.value })
+                  }
+                />
+              </div>
+              <div>
+                <label>Start Time *</label>
+                <input
+                  type="datetime-local"
+                  value={session.startTime}
+                  onChange={(e) =>
+                    setSession({ ...session, startTime: e.target.value })
                   }
                   required
                 />
               </div>
-              <div style={{ marginTop: 12 }}>
-                <label style={lbl}>Description *</label>
-                <textarea
-                  style={{ ...inp, minHeight: 70 }}
-                  value={session.description}
+              <div>
+                <label>End Time *</label>
+                <input
+                  type="datetime-local"
+                  value={session.endTime}
                   onChange={(e) =>
-                    setSession({ ...session, description: e.target.value })
+                    setSession({ ...session, endTime: e.target.value })
                   }
                   required
                 />
               </div>
-              <div style={{ ...grid2, marginTop: 12 }}>
-                <div>
-                  <label style={lbl}>Type</label>
-                  <select
-                    style={inp}
-                    value={session.type}
-                    onChange={(e) =>
-                      setSession({ ...session, type: e.target.value })
-                    }
-                  >
-                    <option value="workshop">Workshop</option>
-                    <option value="session">Session</option>
-                  </select>
-                </div>
-                <div>
-                  <label style={lbl}>Speaker</label>
-                  <select
-                    style={inp}
-                    value={session.speakerId}
-                    onChange={(e) =>
-                      setSession({ ...session, speakerId: e.target.value })
-                    }
-                  >
-                    <option value="">No Speaker</option>
-                    {speakersList.map((sp) => (
-                      <option key={sp._id} value={sp._id}>
-                        {sp.name} - {sp.expertise}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label style={lbl}>Location</label>
-                  <input
-                    style={inp}
-                    value={session.location}
-                    onChange={(e) =>
-                      setSession({ ...session, location: e.target.value })
-                    }
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>Capacity</label>
-                  <input
-                    style={inp}
-                    type="number"
-                    value={session.capacity}
-                    onChange={(e) =>
-                      setSession({ ...session, capacity: e.target.value })
-                    }
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>Start Time *</label>
-                  <input
-                    style={inp}
-                    type="datetime-local"
-                    value={session.startTime}
-                    onChange={(e) =>
-                      setSession({ ...session, startTime: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>End Time *</label>
-                  <input
-                    style={inp}
-                    type="datetime-local"
-                    value={session.endTime}
-                    onChange={(e) =>
-                      setSession({ ...session, endTime: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-              </div>
-              <button
-                className="btn"
-                style={{ marginTop: 12, width: "100%", padding: 12 }}
-              >
-                Add Session
-              </button>
-            </form>
-          </div>
-          <div className="box" style={{ borderTop: "4px solid #f59e0b" }}>
+            </div>
+            <button className="te-btn ex-full">Add Session</button>
+          </form>
+        </div>
+        <div className="fb-card" style={{ marginBottom: 18 }}>
+          <div className="fb-card-head">
             <h3>🏢 Add Booth</h3>
-            <form onSubmit={addBooth} style={{ marginTop: 12 }}>
-              <div style={grid2}>
-                <div>
-                  <label style={lbl}>Booth Number *</label>
-                  <input
-                    style={inp}
-                    value={booth.boothNumber}
-                    onChange={(e) =>
-                      setBooth({ ...booth, boothNumber: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>Size</label>
-                  <select
-                    style={inp}
-                    value={booth.size}
-                    onChange={(e) =>
-                      setBooth({ ...booth, size: e.target.value })
-                    }
-                  >
-                    <option value="small">Small</option>
-                    <option value="medium">Medium</option>
-                    <option value="large">Large</option>
-                  </select>
-                </div>
-                <div>
-                  <label style={lbl}>Location *</label>
-                  <input
-                    style={inp}
-                    value={booth.location}
-                    onChange={(e) =>
-                      setBooth({ ...booth, location: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>Price (Rs)</label>
-                  <input
-                    style={inp}
-                    type="number"
-                    value={booth.price}
-                    onChange={(e) =>
-                      setBooth({ ...booth, price: e.target.value })
-                    }
-                  />
-                </div>
-              </div>
-              <button
-                className="btn"
-                style={{ marginTop: 12, width: "100%", padding: 12 }}
-              >
-                Add Booth
-              </button>
-            </form>
           </div>
-          <div className="box" style={{ borderTop: "4px solid #ef4444" }}>
-            <h3>
-              📋 Exhibitor Applications ({apps.length}) — Pending: {pendingApps}
-            </h3>
+          <form onSubmit={addBooth} className="fb-form">
+            <div className="dh-grid">
+              <div>
+                <label>Booth Number *</label>
+                <input
+                  value={booth.boothNumber}
+                  onChange={(e) =>
+                    setBooth({ ...booth, boothNumber: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <div>
+                <label>Size</label>
+                <select
+                  value={booth.size}
+                  onChange={(e) => setBooth({ ...booth, size: e.target.value })}
+                >
+                  <option value="small">Small</option>
+                  <option value="medium">Medium</option>
+                  <option value="large">Large</option>
+                </select>
+              </div>
+              <div>
+                <label>Location *</label>
+                <input
+                  value={booth.location}
+                  onChange={(e) =>
+                    setBooth({ ...booth, location: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <div>
+                <label>Price (Rs)</label>
+                <input
+                  type="number"
+                  value={booth.price}
+                  onChange={(e) =>
+                    setBooth({ ...booth, price: e.target.value })
+                  }
+                />
+              </div>
+            </div>
+            <button className="te-btn ex-full">Add Booth</button>
+          </form>
+        </div>
+        <div className="fb-card">
+          <div className="fb-card-head">
+            <h3>📋 Exhibitor Applications — Pending: {pendingApps}</h3>
+            <span className="msg-count">{apps.length}</span>
+          </div>
+          <div className="ex-body">
             <p className="muted">
               Approve an application first, then the exhibitor can reserve a
               booth.
@@ -784,22 +669,12 @@ export default function OrganizerDashboard() {
               onClick={() => {
                 loadApps();
               }}
-              style={{ marginBottom: 10, marginTop: 10 }}
+              style={{ marginBottom: 10, marginTop: 12 }}
             >
               Refresh Applications
             </button>
             {apps.map((a) => (
-              <div
-                key={a._id}
-                style={{
-                  padding: "12px 0",
-                  borderBottom: "1px solid #eee",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  gap: 10,
-                  alignItems: "center",
-                }}
-              >
+              <div key={a._id} className="admin-row">
                 <span>
                   <b>{a.companyName}</b> — {a.expoTitle || a.expo?.title} —{" "}
                   <span className="badge">{a.status}</span>
@@ -810,12 +685,9 @@ export default function OrganizerDashboard() {
                   </small>
                 </span>
                 {a.status === "pending" && (
-                  <span
-                    className="expo-actions"
-                    style={{ display: "flex", gap: 8 }}
-                  >
+                  <span className="dh-actions">
                     <button
-                      className="btn"
+                      className="te-btn small"
                       onClick={() => review(a._id, "approved")}
                     >
                       Approve
@@ -831,14 +703,9 @@ export default function OrganizerDashboard() {
               </div>
             ))}
             {apps.length === 0 && (
-              <div
-                style={{ background: "#f8fafc", padding: 14, borderRadius: 12 }}
-              >
+              <div className="page-empty" style={{ textAlign: "left" }}>
                 <b>No applications yet</b>
-                <p
-                  className="muted"
-                  style={{ fontSize: 13, margin: "6px 0 0" }}
-                >
+                <p className="muted">
                   Jab koi Exhibitor Apply karega, to yahan aa jayega.
                 </p>
               </div>
