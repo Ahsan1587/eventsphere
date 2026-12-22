@@ -134,98 +134,71 @@ export default function ExhibitorDashboard() {
       show("Delete failed", "error");
     }
   };
-  const inp = {
-    width: "100%",
-    padding: "11px 12px",
-    border: "1px solid #e2e8f0",
-    borderRadius: 10,
-    fontSize: 14,
-    background: "#f8fafc",
-    outline: "none",
-  };
-  const lbl = {
-    fontSize: 13,
-    fontWeight: 600,
-    marginBottom: 6,
-    display: "block",
-    color: "#334155",
-  };
   const pendingApps = apps.filter((a) => a.status === "pending").length;
   return (
-    <div className="container section">
+    <div className="admin-shell">
       <Toast msg={toast.msg} type={toast.type} />
-      <div
-        style={{
-          background: "linear-gradient(120deg,#0f172a,#b45309)",
-          color: "#fff",
-          borderRadius: 18,
-          padding: 24,
-          display: "flex",
-          justifyContent: "space-between",
-          gap: 16,
-          flexWrap: "wrap",
-          alignItems: "center",
-        }}
-      >
-        <div>
-          <h2 style={{ margin: 0, fontSize: 26 }}>Exhibitor Dashboard</h2>
-          <p style={{ color: "#e2e8f0", margin: "6px 0 0" }}>
-            Welcome, {user?.name} •{" "}
-            {profile.companyName || "Apni Company Profile complete karo"}
-          </p>
+      <aside className="admin-sidebar">
+        <div className="admin-brand">
+          Event<span>Sphere</span>
         </div>
-        <Link
-          to="/expos"
-          className="btn"
-          style={{ background: "#f59e0b", color: "#111", border: "none" }}
-        >
-          Browse Expos →
+        <p className="admin-menu-title">EXHIBITOR MENU</p>
+        <Link to="/exhibitor" className="admin-link active">
+          <span>🏠 Overview</span>
         </Link>
-      </div>
-      <div className="stat-grid" style={{ marginTop: 16 }}>
-        <div className="stat" style={{ borderTop: "4px solid #f59e0b" }}>
-          <b style={{ fontSize: 26 }}>🏢 {stats?.totalBooths || 0}</b>
-          <p className="muted">My Booths</p>
-        </div>
-        <div className="stat" style={{ borderTop: "4px solid #22c55e" }}>
-          <b style={{ fontSize: 26 }}>👀 {stats?.totalVisits || 0}</b>
-          <p className="muted">Booth Visits</p>
-        </div>
-        <div className="stat" style={{ borderTop: "4px solid #3b82f6" }}>
-          <b style={{ fontSize: 26 }}>📦 {stats?.totalProducts || 0}</b>
-          <p className="muted">My Products</p>
-        </div>
-        <div className="stat" style={{ borderTop: "4px solid #a855f7" }}>
-          <b style={{ fontSize: 26 }}>📅 {pendingApps}</b>
-          <p className="muted">Pending Appointments</p>
-        </div>
-      </div>
-      <div className="dash">
-        <div className="sidebar">
-          <Link to="/exhibitor" className="active">
-            Overview
+        <Link to="/expos" className="admin-link">
+          <span>🎪 Browse Expos</span>
+          <span className="admin-count">{apps.length}</span>
+        </Link>
+        <Link to="/messages" className="admin-link">
+          <span>💬 Messages</span>
+        </Link>
+        <Link to="/feedback" className="admin-link">
+          <span>⭐ Feedback</span>
+        </Link>
+        <button className="admin-link" onClick={load}>
+          <span>🔄 Refresh Data</span>
+        </button>
+      </aside>
+      <div className="admin-main">
+        <div className="admin-topbar">
+          <div>
+            <h2>Exhibitor Dashboard</h2>
+            <p className="muted">
+              Welcome, {user?.name} •{" "}
+              {profile.companyName || "Apni Company Profile complete karo"}
+            </p>
+          </div>
+          <Link to="/expos" className="te-btn small">
+            Browse Expos →
           </Link>
-          <Link to="/expos">Browse Expos</Link>
-          <Link to="/messages">Messages</Link>
-          <Link to="/feedback">Feedback</Link>
         </div>
-        <div>
-          <div className="box">
-            <h3>
-              📋 My Applications ({apps.length}) — Pending: {pendingApps}
-            </h3>
+        <div className="admin-stats">
+          <div className="admin-stat navy">
+            <b>{stats?.totalBooths || 0}</b>
+            <p>🏢 My Booths</p>
+          </div>
+          <div className="admin-stat red2">
+            <b>{stats?.totalVisits || 0}</b>
+            <p>👀 Booth Visits</p>
+          </div>
+          <div className="admin-stat navy2">
+            <b>{stats?.totalProducts || 0}</b>
+            <p>📦 My Products</p>
+          </div>
+          <div className="admin-stat red">
+            <b>{pendingApps}</b>
+            <p>📅 Pending Appointments</p>
+          </div>
+        </div>
+        <div className="fb-card" style={{ marginBottom: 18 }}>
+          <div className="fb-card-head">
+            <h3>📋 My Applications — Pending: {pendingApps}</h3>
+            <span className="msg-count">{apps.length}</span>
+          </div>
+          <div className="ex-body">
             {apps.map((a) => (
-              <div
-                key={a._id}
-                style={{
-                  padding: "12px 0",
-                  borderBottom: "1px solid #eee",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  gap: 10,
-                  alignItems: "center",
-                }}
-              >
+              <div key={a._id} className="admin-row">
                 <span>
                   <b>{a.expo?.title}</b>
                   <br />
@@ -241,20 +214,15 @@ export default function ExhibitorDashboard() {
               </p>
             )}
           </div>
-          <div className="box">
+        </div>
+        <div className="fb-card" style={{ marginBottom: 18 }}>
+          <div className="fb-card-head">
             <h3>🏢 My Booths</h3>
+            <span className="msg-count">{booths.length}</span>
+          </div>
+          <div className="ex-body">
             {booths.map((b) => (
-              <div
-                key={b._id}
-                style={{
-                  padding: "12px 0",
-                  borderBottom: "1px solid #eee",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  gap: 10,
-                  alignItems: "center",
-                }}
-              >
+              <div key={b._id} className="admin-row">
                 <span>
                   <b>Booth #{b.boothNumber}</b> — {b.expo?.title}
                   <br />
@@ -269,312 +237,215 @@ export default function ExhibitorDashboard() {
               </p>
             )}
           </div>
-          <div className="box">
+        </div>
+        <div className="fb-card" style={{ marginBottom: 18 }}>
+          <div className="fb-card-head">
             <h3>🏢 Company Profile</h3>
-            <form onSubmit={saveProfile} style={{ marginTop: 12 }}>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: 12,
-                }}
-              >
-                <div>
-                  <label style={lbl}>Company Name *</label>
-                  <input
-                    style={inp}
-                    value={profile.companyName || ""}
-                    onChange={(e) =>
-                      setProfile({ ...profile, companyName: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>Industry</label>
-                  <input
-                    style={inp}
-                    value={profile.industry || ""}
-                    onChange={(e) =>
-                      setProfile({ ...profile, industry: e.target.value })
-                    }
-                  />
-                </div>
-              </div>
-              <div style={{ marginTop: 12 }}>
-                <label style={lbl}>Description *</label>
-                <textarea
-                  style={{ ...inp, minHeight: 80 }}
-                  value={profile.description || ""}
+          </div>
+          <form onSubmit={saveProfile} className="fb-form">
+            <div className="dh-grid">
+              <div>
+                <label>Company Name *</label>
+                <input
+                  value={profile.companyName || ""}
                   onChange={(e) =>
-                    setProfile({ ...profile, description: e.target.value })
+                    setProfile({ ...profile, companyName: e.target.value })
                   }
                   required
                 />
               </div>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: 12,
-                  marginTop: 12,
-                }}
-              >
-                <div>
-                  <label style={lbl}>Contact Name *</label>
-                  <input
-                    style={inp}
-                    value={profile.contactName || ""}
-                    onChange={(e) =>
-                      setProfile({ ...profile, contactName: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>Contact Email *</label>
-                  <input
-                    style={inp}
-                    value={profile.contactEmail || ""}
-                    onChange={(e) =>
-                      setProfile({ ...profile, contactEmail: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>Contact Phone *</label>
-                  <input
-                    style={inp}
-                    value={profile.contactPhone || ""}
-                    onChange={(e) =>
-                      setProfile({ ...profile, contactPhone: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>Website</label>
-                  <input
-                    style={inp}
-                    value={profile.website || ""}
-                    onChange={(e) =>
-                      setProfile({ ...profile, website: e.target.value })
-                    }
-                  />
-                </div>
-              </div>
-              <div style={{ marginTop: 12 }}>
-                <label style={lbl}>Company Logo Link</label>
+              <div>
+                <label>Industry</label>
                 <input
-                  style={inp}
-                  value={profile.logo || ""}
+                  value={profile.industry || ""}
                   onChange={(e) =>
-                    setProfile({ ...profile, logo: e.target.value })
+                    setProfile({ ...profile, industry: e.target.value })
                   }
                 />
               </div>
-              {profile.logo && (
-                <img
-                  src={profile.logo}
-                  style={{
-                    width: 140,
-                    height: 90,
-                    objectFit: "cover",
-                    borderRadius: 12,
-                    marginTop: 10,
-                    border: "1px solid #eee",
-                  }}
-                  alt="logo"
+            </div>
+            <div>
+              <label>Description *</label>
+              <textarea
+                value={profile.description || ""}
+                onChange={(e) =>
+                  setProfile({ ...profile, description: e.target.value })
+                }
+                required
+              />
+            </div>
+            <div className="dh-grid">
+              <div>
+                <label>Contact Name *</label>
+                <input
+                  value={profile.contactName || ""}
+                  onChange={(e) =>
+                    setProfile({ ...profile, contactName: e.target.value })
+                  }
+                  required
                 />
-              )}
-              <button
-                className="btn"
-                style={{ marginTop: 14, width: "100%", padding: 12 }}
-              >
-                Save Profile
-              </button>
-            </form>
-            <form
-              onSubmit={uploadLogo}
-              style={{
-                marginTop: 16,
-                background: "#f8fafc",
-                padding: 14,
-                borderRadius: 12,
-              }}
-            >
-              <label style={lbl}>Ya Logo File Upload Karo (Cloudinary)</label>
+              </div>
+              <div>
+                <label>Contact Email *</label>
+                <input
+                  value={profile.contactEmail || ""}
+                  onChange={(e) =>
+                    setProfile({ ...profile, contactEmail: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <div>
+                <label>Contact Phone *</label>
+                <input
+                  value={profile.contactPhone || ""}
+                  onChange={(e) =>
+                    setProfile({ ...profile, contactPhone: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <div>
+                <label>Website</label>
+                <input
+                  value={profile.website || ""}
+                  onChange={(e) =>
+                    setProfile({ ...profile, website: e.target.value })
+                  }
+                />
+              </div>
+            </div>
+            <div>
+              <label>Company Logo Link</label>
+              <input
+                value={profile.logo || ""}
+                onChange={(e) =>
+                  setProfile({ ...profile, logo: e.target.value })
+                }
+              />
+            </div>
+            {profile.logo && (
+              <img src={profile.logo} className="dh-logo" alt="logo" />
+            )}
+            <button className="te-btn ex-full">Save Profile</button>
+          </form>
+          <form onSubmit={uploadLogo} className="dh-upload">
+            <label>Ya Logo File Upload Karo (Cloudinary)</label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => setLogoFile(e.target.files[0])}
+            />
+            <button className="btn-dark">Upload Logo</button>
+          </form>
+        </div>
+        <div className="fb-card">
+          <div className="fb-card-head">
+            <h3>📦 Add Product / Service</h3>
+          </div>
+          <form onSubmit={addProduct} className="fb-form">
+            <div className="dh-grid">
+              <div>
+                <label>Product Name *</label>
+                <input
+                  value={product.name}
+                  onChange={(e) =>
+                    setProduct({ ...product, name: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <div>
+                <label>Category *</label>
+                <input
+                  value={product.category}
+                  onChange={(e) =>
+                    setProduct({ ...product, category: e.target.value })
+                  }
+                  required
+                />
+              </div>
+              <div>
+                <label>Type</label>
+                <select
+                  value={product.type}
+                  onChange={(e) =>
+                    setProduct({ ...product, type: e.target.value })
+                  }
+                >
+                  <option value="product">Product</option>
+                  <option value="service">Service</option>
+                </select>
+              </div>
+              <div>
+                <label>Price (Rs)</label>
+                <input
+                  type="number"
+                  value={product.price}
+                  onChange={(e) =>
+                    setProduct({ ...product, price: e.target.value })
+                  }
+                />
+              </div>
+            </div>
+            <div>
+              <label>Description *</label>
+              <textarea
+                value={product.description}
+                onChange={(e) =>
+                  setProduct({ ...product, description: e.target.value })
+                }
+                required
+              />
+            </div>
+            <div>
+              <label>Product Image Link</label>
+              <input
+                value={product.image}
+                onChange={(e) =>
+                  setProduct({ ...product, image: e.target.value })
+                }
+              />
+            </div>
+            <div className="dh-upload inner">
+              <label>Ya Product Image File Upload Karo</label>
               <input
                 type="file"
                 accept="image/*"
-                onChange={(e) => setLogoFile(e.target.files[0])}
+                onChange={(e) => setProductFile(e.target.files[0])}
               />
-              <button className="btn-dark" style={{ marginTop: 10 }}>
-                Upload Logo
-              </button>
-            </form>
-          </div>
-          <div className="box">
-            <h3>📦 Add Product / Service</h3>
-            <form onSubmit={addProduct} style={{ marginTop: 12 }}>
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: 12,
-                }}
-              >
-                <div>
-                  <label style={lbl}>Product Name *</label>
-                  <input
-                    style={inp}
-                    value={product.name}
-                    onChange={(e) =>
-                      setProduct({ ...product, name: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>Category *</label>
-                  <input
-                    style={inp}
-                    value={product.category}
-                    onChange={(e) =>
-                      setProduct({ ...product, category: e.target.value })
-                    }
-                    required
-                  />
-                </div>
-                <div>
-                  <label style={lbl}>Type</label>
-                  <select
-                    style={inp}
-                    value={product.type}
-                    onChange={(e) =>
-                      setProduct({ ...product, type: e.target.value })
-                    }
-                  >
-                    <option value="product">Product</option>
-                    <option value="service">Service</option>
-                  </select>
-                </div>
-                <div>
-                  <label style={lbl}>Price (Rs)</label>
-                  <input
-                    style={inp}
-                    type="number"
-                    value={product.price}
-                    onChange={(e) =>
-                      setProduct({ ...product, price: e.target.value })
-                    }
-                  />
-                </div>
-              </div>
-              <div style={{ marginTop: 12 }}>
-                <label style={lbl}>Description *</label>
-                <textarea
-                  style={{ ...inp, minHeight: 80 }}
-                  value={product.description}
-                  onChange={(e) =>
-                    setProduct({ ...product, description: e.target.value })
-                  }
-                  required
-                />
-              </div>
-              <div style={{ marginTop: 12 }}>
-                <label style={lbl}>Product Image Link</label>
-                <input
-                  style={inp}
-                  value={product.image}
-                  onChange={(e) =>
-                    setProduct({ ...product, image: e.target.value })
-                  }
-                />
-              </div>
-              <div
-                style={{
-                  marginTop: 12,
-                  background: "#f8fafc",
-                  padding: 14,
-                  borderRadius: 12,
-                }}
-              >
-                <label style={lbl}>Ya Product Image File Upload Karo</label>
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={(e) => setProductFile(e.target.files[0])}
-                />
-              </div>
-              {product.image && (
-                <img
-                  src={product.image}
-                  style={{
-                    width: "100%",
-                    height: 160,
-                    objectFit: "cover",
-                    borderRadius: 12,
-                    marginTop: 10,
-                  }}
-                  alt=""
-                />
-              )}
-              <button
-                className="btn"
-                style={{ marginTop: 14, width: "100%", padding: 12 }}
-              >
-                Add Product
-              </button>
-            </form>
-            <div style={{ marginTop: 18 }}>
-              <h4>My Products ({products.length})</h4>
-              {products.map((p) => (
-                <div
-                  key={p._id}
-                  style={{
-                    display: "flex",
-                    gap: 12,
-                    padding: "12px 0",
-                    borderBottom: "1px solid #eee",
-                    alignItems: "center",
-                  }}
-                >
-                  {p.image && (
-                    <img
-                      src={p.image}
-                      style={{
-                        width: 90,
-                        height: 70,
-                        objectFit: "cover",
-                        borderRadius: 10,
-                      }}
-                      alt=""
-                    />
-                  )}
-                  <div style={{ flex: 1 }}>
-                    <b>{p.name}</b> — {p.category} — {p.type} —{" "}
-                    <b>Rs {p.price ?? "-"}</b>
-                    <br />
-                    <small className="muted">
-                      {p.description || "No description"}
-                    </small>
-                  </div>
-                  <button
-                    className="btn-danger"
-                    onClick={() => deleteProduct(p._id)}
-                  >
-                    Delete
-                  </button>
-                </div>
-              ))}
-              {products.length === 0 && (
-                <p className="muted">
-                  No products yet. Upar se pehla Product add karo.
-                </p>
-              )}
             </div>
+            {product.image && (
+              <img src={product.image} className="dh-preview" alt="" />
+            )}
+            <button className="te-btn ex-full">Add Product</button>
+          </form>
+          <div className="ex-body" style={{ paddingTop: 0 }}>
+            <h4>My Products ({products.length})</h4>
+            {products.map((p) => (
+              <div key={p._id} className="dh-product">
+                {p.image && <img src={p.image} alt="" />}
+                <div style={{ flex: 1 }}>
+                  <b>{p.name}</b> — {p.category} — {p.type} —{" "}
+                  <b>Rs {p.price ?? "-"}</b>
+                  <br />
+                  <small className="muted">
+                    {p.description || "No description"}
+                  </small>
+                </div>
+                <button
+                  className="btn-danger"
+                  onClick={() => deleteProduct(p._id)}
+                >
+                  Delete
+                </button>
+              </div>
+            ))}
+            {products.length === 0 && (
+              <p className="muted">
+                No products yet. Upar se pehla Product add karo.
+              </p>
+            )}
           </div>
         </div>
       </div>
