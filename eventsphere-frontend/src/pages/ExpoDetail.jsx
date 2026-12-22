@@ -148,22 +148,6 @@ export default function ExpoDetail() {
   };
   if (!expo) return <div className="container section">Loading...</div>;
   const isAdmin = user?.role === "admin";
-  const inp = {
-    width: "100%",
-    padding: "11px 12px",
-    border: "1px solid #e2e8f0",
-    borderRadius: 10,
-    fontSize: 14,
-    background: "#f8fafc",
-    outline: "none",
-  };
-  const lbl = {
-    fontSize: 13,
-    fontWeight: 600,
-    marginBottom: 6,
-    display: "block",
-    color: "#334155",
-  };
   const exhibitors = [];
   const seenEx = new Set();
   booths.forEach((b) => {
@@ -180,443 +164,385 @@ export default function ExpoDetail() {
   });
   const organizerId = expo.createdBy?._id || expo.createdBy;
   return (
-    <div className="container section">
+    <div>
       <Toast msg={toast.msg} type={toast.type} />
-      <div
-        style={{
-          position: "relative",
-          borderRadius: 18,
-          overflow: "hidden",
-          marginBottom: 18,
-        }}
-      >
+      <div className="ex-hero">
         <img
           src={
             expo.bannerImage ||
             "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1000"
           }
-          style={{
-            width: "100%",
-            height: 280,
-            objectFit: "cover",
-            display: "block",
-          }}
           alt=""
         />
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            right: 0,
-            bottom: 0,
-            padding: "22px 22px 18px",
-            background: "linear-gradient(transparent, rgba(0,0,0,.78))",
-            color: "#fff",
-          }}
-        >
-          <span
-            className="pill"
-            style={{ background: "#f59e0b", color: "#111" }}
-          >
-            {expo.category} — {expo.status}
-          </span>
-          {isAdmin && (
-            <p style={{ marginTop: 8 }}>
-              <span
-                className="badge"
-                style={{ background: "#fff", color: "#111" }}
-              >
-                Admin View — Read Only
-              </span>
-            </p>
-          )}
-          <h2 style={{ margin: "8px 0 4px", fontSize: 28, color: "#fff" }}>
-            {expo.title}
-          </h2>
-          <p style={{ margin: 0, color: "#e2e8f0", fontSize: 14 }}>
-            {expo.location} — {new Date(expo.startDate).toLocaleDateString()} —{" "}
-            {new Date(expo.endDate).toLocaleDateString()}
-          </p>
-        </div>
-      </div>
-      <div className="detail">
-        <div>
-          <div className="box">
-            <h3>About This Expo</h3>
-            <p style={{ marginTop: 8, lineHeight: 1.7 }}>{expo.description}</p>
-          </div>
-          <div className="box">
-            <h3>Booths ({booths.length})</h3>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill,minmax(210px,1fr))",
-                gap: 12,
-                marginTop: 12,
-              }}
-            >
-              {booths.map((b) => (
-                <div
-                  key={b._id}
-                  style={{
-                    border: "1px solid #eee",
-                    borderRadius: 12,
-                    padding: 14,
-                  }}
-                >
-                  <b>Booth #{b.boothNumber}</b>
-                  <br />
-                  <small className="muted">
-                    {b.size} — {b.location}
-                  </small>
-                  <br />
-                  <b>Rs {b.price || 0}</b>
-                  <br />
-                  {isAdmin ? (
-                    <span
-                      className="badge"
-                      style={{ marginTop: 8, display: "inline-block" }}
-                    >
-                      Admin View
-                    </span>
-                  ) : b.status === "available" ? (
-                    user?.role === "exhibitor" &&
-                    myApp?.status === "approved" ? (
-                      <button
-                        className="btn"
-                        style={{ marginTop: 8, width: "100%" }}
-                        onClick={() => reserve(b._id)}
-                      >
-                        Reserve
-                      </button>
-                    ) : user?.role === "exhibitor" ? (
-                      <span
-                        className="badge"
-                        style={{ marginTop: 8, display: "inline-block" }}
-                      >
-                        {myApp
-                          ? "Waiting for approval"
-                          : "Apply first to reserve"}
-                      </span>
-                    ) : user?.role === "attendee" ? (
-                      <span
-                        className="badge"
-                        style={{ marginTop: 8, display: "inline-block" }}
-                      >
-                        For Exhibitors
-                      </span>
-                    ) : (
-                      <span
-                        className="badge"
-                        style={{ marginTop: 8, display: "inline-block" }}
-                      >
-                        Available
-                      </span>
-                    )
-                  ) : (
-                    <span
-                      className="badge"
-                      style={{ marginTop: 8, display: "inline-block" }}
-                    >
-                      Reserved
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-            {booths.length === 0 && <p className="muted">No booths yet.</p>}
-          </div>
-          <div className="box">
-            <h3>Sessions & Workshops ({sessions.length})</h3>
-            {!isAdmin && (
-              <p className="muted">
-                Attendee: pehle Expo pe Register karo, phir yahan se Book
-                Session dabao.
+        <div className="ex-hero-text">
+          <div className="container">
+            <span className="ex-pill">
+              {expo.category} — {expo.status}
+            </span>
+            {isAdmin && (
+              <p style={{ marginTop: 10 }}>
+                <span className="ex-pill white">Admin View — Read Only</span>
               </p>
             )}
-            {sessions.map((s) => (
-              <div
-                key={s._id}
-                style={{
-                  padding: "14px 0",
-                  borderBottom: "1px solid #eee",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  gap: 12,
-                  alignItems: "flex-start",
-                }}
-              >
-                <span>
-                  <b>{s.title}</b> — {s.type} —{" "}
-                  {cleanName(s.speaker?.name) || "TBA"}
-                  <br />
-                  <small className="muted">
-                    {s.startTime ? new Date(s.startTime).toLocaleString() : ""}{" "}
-                    — Capacity {s.capacity}
-                  </small>
-                  <br />
-                  <small className="muted">{s.description || ""}</small>
-                </span>
-                {isAdmin ? (
-                  <span className="badge">Admin View</span>
-                ) : (
-                  <span
-                    style={{
-                      display: "flex",
-                      gap: 6,
-                      flexDirection: "column",
-                      minWidth: 120,
-                    }}
-                  >
-                    <button className="btn" onClick={() => bookSession(s._id)}>
-                      Book Session
-                    </button>
-                    <button
-                      className="btn-dark"
-                      onClick={() => bookmark(s._id)}
-                    >
-                      Bookmark
-                    </button>
-                  </span>
-                )}
-              </div>
-            ))}
-            {sessions.length === 0 && <p className="muted">No sessions yet.</p>}
-          </div>
-        </div>
-        <div>
-          <div className="box">
-            <h3>Join This Expo</h3>
-            {isAdmin && <p className="muted"></p>}
-            {!isAdmin && user?.role === "attendee" && (
-              <>
-                {isRegistered ? (
-                  <p>
-                    <b>Registered</b> <span className="badge">Registered</span>
-                    <br />
-                    <span className="muted"></span>
-                  </p>
-                ) : (
-                  <button
-                    className="btn"
-                    onClick={registerExpo}
-                    style={{ width: "100%", padding: 12 }}
-                  >
-                    Register as Attendee
-                  </button>
-                )}
-              </>
-            )}
-            {!isAdmin && user?.role === "exhibitor" && (
-              <div>
-                {!myApp && !showApply && (
-                  <button
-                    className="btn"
-                    style={{ width: "100%", padding: 12 }}
-                    onClick={() => setShowApply(true)}
-                  >
-                    Apply as Exhibitor
-                  </button>
-                )}
-                {myApp && (
-                  <p>
-                    <b>Application Status:</b>{" "}
-                    <span className="badge">{myApp.status}</span>
-                    <br />
-                    <span className="muted">
-                      {myApp.status === "pending"
-                        ? "Organizer will approve soon. After approval you can reserve a booth."
-                        : myApp.status === "approved"
-                          ? "Approved. Now you can reserve a booth from the Booths list."
-                          : "Rejected by organizer."}
-                    </span>
-                  </p>
-                )}
-                {showApply && (
-                  <form onSubmit={applyExpo} style={{ marginTop: 12 }}>
-                    <div>
-                      <label style={lbl}>Company Name</label>
-                      <input
-                        style={inp}
-                        value={applyForm.companyName}
-                        onChange={(e) =>
-                          setApplyForm({
-                            ...applyForm,
-                            companyName: e.target.value,
-                          })
-                        }
-                        required
-                      />
-                    </div>
-                    <div style={{ marginTop: 10 }}>
-                      <label style={lbl}>Contact Name</label>
-                      <input
-                        style={inp}
-                        value={applyForm.contactName}
-                        onChange={(e) =>
-                          setApplyForm({
-                            ...applyForm,
-                            contactName: e.target.value,
-                          })
-                        }
-                        required
-                      />
-                    </div>
-                    <div style={{ marginTop: 10 }}>
-                      <label style={lbl}>Contact Email</label>
-                      <input
-                        style={inp}
-                        value={applyForm.contactEmail}
-                        onChange={(e) =>
-                          setApplyForm({
-                            ...applyForm,
-                            contactEmail: e.target.value,
-                          })
-                        }
-                        required
-                      />
-                    </div>
-                    <div style={{ marginTop: 10 }}>
-                      <label style={lbl}>Contact Phone</label>
-                      <input
-                        style={inp}
-                        value={applyForm.contactPhone}
-                        onChange={(e) =>
-                          setApplyForm({
-                            ...applyForm,
-                            contactPhone: e.target.value,
-                          })
-                        }
-                        required
-                      />
-                    </div>
-                    <div style={{ marginTop: 10 }}>
-                      <label style={lbl}>Description</label>
-                      <textarea
-                        style={{ ...inp, minHeight: 80 }}
-                        value={applyForm.description}
-                        onChange={(e) =>
-                          setApplyForm({
-                            ...applyForm,
-                            description: e.target.value,
-                          })
-                        }
-                        required
-                      />
-                    </div>
-                    <button
-                      className="btn"
-                      style={{ width: "100%", padding: 12, marginTop: 12 }}
-                    >
-                      Submit Application
-                    </button>
-                  </form>
-                )}
-              </div>
-            )}
-            {!isAdmin && !user && (
-              <Link
-                to="/login"
-                className="btn"
-                style={{ display: "block", textAlign: "center" }}
-              >
-                Login to Join
-              </Link>
-            )}
-          </div>
-          {!isAdmin &&
-            user?.role === "attendee" &&
-            isRegistered &&
-            expo.status === "published" && (
-              <div className="box">
-                <h3>Contact / Messages</h3>
-
-                {organizerId && organizerId !== user?._id && (
-                  <button
-                    className="btn-dark"
-                    style={{ width: "100%", padding: 11, marginTop: 8 }}
-                    onClick={() => startChat(organizerId, "organizer_support")}
-                  >
-                    Message Organizer
-                  </button>
-                )}
-                <div style={{ marginTop: 14 }}>
-                  <b>Exhibitors ({exhibitors.length})</b>
-                  {exhibitors.map((ex) => (
-                    <div
-                      key={ex.id}
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        gap: 8,
-                        alignItems: "center",
-                        padding: "10px 0",
-                        borderBottom: "1px solid #eee",
-                      }}
-                    >
-                      <span style={{ fontSize: 14 }}>
-                        <b>{ex.name}</b>
-                        <br />
-                        <small className="muted">Booth #{ex.boothNumber}</small>
-                      </span>
-                      <button
-                        className="btn"
-                        style={{ padding: "8px 14px" }}
-                        onClick={() => startChat(ex.id, "attendee_exhibitor")}
-                      >
-                        Message
-                      </button>
-                    </div>
-                  ))}
-                  {exhibitors.length === 0 && (
-                    <p className="muted" style={{ fontSize: 13, marginTop: 8 }}>
-                      Abhi kisi Exhibitor ne Booth Reserve nahi kiya. Jab koi
-                      Booth Reserve karega, to yahan uska Message button aa
-                      jayega.
-                    </p>
-                  )}
-                </div>
-              </div>
-            )}
-          {!isAdmin && user?.role === "attendee" && !isRegistered && (
-            <div className="box">
-              <h3>Contact / Messages</h3>
-              <p className="muted" style={{ fontSize: 13, lineHeight: 1.6 }}>
-                Message karne ke liye pehle is Expo pe Register karo.
-              </p>
-            </div>
-          )}
-          <div className="box">
-            <h3>Speakers ({speakers.length})</h3>
-            {speakers.map((sp) => (
-              <div
-                key={sp._id}
-                style={{ padding: "10px 0", borderBottom: "1px solid #eee" }}
-              >
-                <b>{cleanName(sp.name)}</b>
-                <br />
-                <span className="muted" style={{ fontSize: 13 }}>
-                  {sp.expertise} — {sp.bio?.slice(0, 80)}
-                </span>
-              </div>
-            ))}
-            {speakers.length === 0 && <p className="muted">No speakers yet.</p>}
-          </div>
-          <div className="box">
-            <h3>Expo Details</h3>
-            <p style={{ fontSize: 14, lineHeight: 1.7 }}>
-              <b>Category:</b> {expo.category}
-              <br />
-              <b>Location:</b> {expo.location}
-              <br />
-              <b>Status:</b> {expo.status}
-              <br />
-              <b>Dates:</b> {new Date(expo.startDate).toLocaleDateString()} —{" "}
+            <h1>{expo.title}</h1>
+            <p>
+              📍 {expo.location} • 📅{" "}
+              {new Date(expo.startDate).toLocaleDateString()} —{" "}
               {new Date(expo.endDate).toLocaleDateString()}
             </p>
           </div>
         </div>
       </div>
+      <section className="te-section">
+        <div className="container">
+          <div className="ex-layout">
+            <div className="ex-col">
+              <div className="fb-card">
+                <div className="fb-card-head">
+                  <h3>About This Expo</h3>
+                </div>
+                <div className="ex-body">
+                  <p className="ex-desc">{expo.description}</p>
+                </div>
+              </div>
+              <div className="fb-card">
+                <div className="fb-card-head">
+                  <h3>Booths</h3>
+                  <span className="msg-count">{booths.length}</span>
+                </div>
+                <div className="ex-body">
+                  <div className="ex-booths">
+                    {booths.map((b) => (
+                      <div key={b._id} className="ex-booth">
+                        <b>Booth #{b.boothNumber}</b>
+                        <small className="muted">
+                          {b.size} — {b.location}
+                        </small>
+                        <b className="ex-price">Rs {b.price || 0}</b>
+                        {isAdmin ? (
+                          <span className="badge">Admin View</span>
+                        ) : b.status === "available" ? (
+                          user?.role === "exhibitor" &&
+                          myApp?.status === "approved" ? (
+                            <button
+                              className="te-btn small ex-full"
+                              onClick={() => reserve(b._id)}
+                            >
+                              Reserve
+                            </button>
+                          ) : user?.role === "exhibitor" ? (
+                            <span className="badge">
+                              {myApp
+                                ? "Waiting for approval"
+                                : "Apply first to reserve"}
+                            </span>
+                          ) : user?.role === "attendee" ? (
+                            <span className="badge">For Exhibitors</span>
+                          ) : (
+                            <span className="badge">Available</span>
+                          )
+                        ) : (
+                          <span className="badge">Reserved</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  {booths.length === 0 && (
+                    <p className="muted">No booths yet.</p>
+                  )}
+                </div>
+              </div>
+              <div className="fb-card">
+                <div className="fb-card-head">
+                  <h3>Sessions & Workshops</h3>
+                  <span className="msg-count">{sessions.length}</span>
+                </div>
+                <div className="ex-body">
+                  {!isAdmin && (
+                    <p className="muted" style={{ marginBottom: 6 }}>
+                      Attendee: pehle Expo pe Register karo, phir yahan se Book
+                      Session dabao.
+                    </p>
+                  )}
+                  {sessions.map((s) => (
+                    <div key={s._id} className="ex-row">
+                      <span>
+                        <b>{s.title}</b> — {s.type} —{" "}
+                        {cleanName(s.speaker?.name) || "TBA"}
+                        <br />
+                        <small className="muted">
+                          {s.startTime
+                            ? new Date(s.startTime).toLocaleString()
+                            : ""}{" "}
+                          — Capacity {s.capacity}
+                        </small>
+                        <br />
+                        <small className="muted">{s.description || ""}</small>
+                      </span>
+                      {isAdmin ? (
+                        <span className="badge">Admin View</span>
+                      ) : (
+                        <span className="ex-actions">
+                          <button
+                            className="te-btn small"
+                            onClick={() => bookSession(s._id)}
+                          >
+                            Book Session
+                          </button>
+                          <button
+                            className="btn-dark"
+                            onClick={() => bookmark(s._id)}
+                          >
+                            Bookmark
+                          </button>
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                  {sessions.length === 0 && (
+                    <p className="muted">No sessions yet.</p>
+                  )}
+                </div>
+              </div>
+            </div>
+            <div className="ex-col">
+              <div className="fb-card">
+                <div className="fb-card-head">
+                  <h3>Join This Expo</h3>
+                </div>
+                <div className="ex-body">
+                  {!isAdmin && user?.role === "attendee" && (
+                    <>
+                      {isRegistered ? (
+                        <p>
+                          <b>Registered</b>{" "}
+                          <span className="badge">Registered</span>
+                        </p>
+                      ) : (
+                        <button
+                          className="te-btn ex-full"
+                          onClick={registerExpo}
+                        >
+                          Register as Attendee
+                        </button>
+                      )}
+                    </>
+                  )}
+                  {!isAdmin && user?.role === "exhibitor" && (
+                    <div>
+                      {!myApp && !showApply && (
+                        <button
+                          className="te-btn ex-full"
+                          onClick={() => setShowApply(true)}
+                        >
+                          Apply as Exhibitor
+                        </button>
+                      )}
+                      {myApp && (
+                        <p>
+                          <b>Application Status:</b>{" "}
+                          <span className="badge">{myApp.status}</span>
+                          <br />
+                          <span className="muted">
+                            {myApp.status === "pending"
+                              ? "Organizer will approve soon. After approval you can reserve a booth."
+                              : myApp.status === "approved"
+                                ? "Approved. Now you can reserve a booth from the Booths list."
+                                : "Rejected by organizer."}
+                          </span>
+                        </p>
+                      )}
+                      {showApply && (
+                        <form onSubmit={applyExpo} className="fb-form ex-apply">
+                          <div>
+                            <label>Company Name</label>
+                            <input
+                              value={applyForm.companyName}
+                              onChange={(e) =>
+                                setApplyForm({
+                                  ...applyForm,
+                                  companyName: e.target.value,
+                                })
+                              }
+                              required
+                            />
+                          </div>
+                          <div>
+                            <label>Contact Name</label>
+                            <input
+                              value={applyForm.contactName}
+                              onChange={(e) =>
+                                setApplyForm({
+                                  ...applyForm,
+                                  contactName: e.target.value,
+                                })
+                              }
+                              required
+                            />
+                          </div>
+                          <div>
+                            <label>Contact Email</label>
+                            <input
+                              value={applyForm.contactEmail}
+                              onChange={(e) =>
+                                setApplyForm({
+                                  ...applyForm,
+                                  contactEmail: e.target.value,
+                                })
+                              }
+                              required
+                            />
+                          </div>
+                          <div>
+                            <label>Contact Phone</label>
+                            <input
+                              value={applyForm.contactPhone}
+                              onChange={(e) =>
+                                setApplyForm({
+                                  ...applyForm,
+                                  contactPhone: e.target.value,
+                                })
+                              }
+                              required
+                            />
+                          </div>
+                          <div>
+                            <label>Description</label>
+                            <textarea
+                              value={applyForm.description}
+                              onChange={(e) =>
+                                setApplyForm({
+                                  ...applyForm,
+                                  description: e.target.value,
+                                })
+                              }
+                              required
+                            />
+                          </div>
+                          <button className="te-btn ex-full">
+                            Submit Application
+                          </button>
+                        </form>
+                      )}
+                    </div>
+                  )}
+                  {!isAdmin && !user && (
+                    <Link to="/login" className="te-btn ex-full ex-center">
+                      Login to Join
+                    </Link>
+                  )}
+                </div>
+              </div>
+              {!isAdmin &&
+                user?.role === "attendee" &&
+                isRegistered &&
+                expo.status === "published" && (
+                  <div className="fb-card">
+                    <div className="fb-card-head">
+                      <h3>Contact / Messages</h3>
+                    </div>
+                    <div className="ex-body">
+                      {organizerId && organizerId !== user?._id && (
+                        <button
+                          className="btn-dark ex-full"
+                          onClick={() =>
+                            startChat(organizerId, "organizer_support")
+                          }
+                        >
+                          Message Organizer
+                        </button>
+                      )}
+                      <div style={{ marginTop: 16 }}>
+                        <b>Exhibitors ({exhibitors.length})</b>
+                        {exhibitors.map((ex) => (
+                          <div key={ex.id} className="ex-row">
+                            <span style={{ fontSize: 14 }}>
+                              <b>{ex.name}</b>
+                              <br />
+                              <small className="muted">
+                                Booth #{ex.boothNumber}
+                              </small>
+                            </span>
+                            <button
+                              className="te-btn small"
+                              onClick={() =>
+                                startChat(ex.id, "attendee_exhibitor")
+                              }
+                            >
+                              Message
+                            </button>
+                          </div>
+                        ))}
+                        {exhibitors.length === 0 && (
+                          <p
+                            className="muted"
+                            style={{ fontSize: 13, marginTop: 8 }}
+                          >
+                            Abhi kisi Exhibitor ne Booth Reserve nahi kiya. Jab
+                            koi Booth Reserve karega, to yahan uska Message
+                            button aa jayega.
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              {!isAdmin && user?.role === "attendee" && !isRegistered && (
+                <div className="fb-card">
+                  <div className="fb-card-head">
+                    <h3>Contact / Messages</h3>
+                  </div>
+                  <div className="ex-body">
+                    <p
+                      className="muted"
+                      style={{ fontSize: 13, lineHeight: 1.6 }}
+                    >
+                      Message karne ke liye pehle is Expo pe Register karo.
+                    </p>
+                  </div>
+                </div>
+              )}
+              <div className="fb-card">
+                <div className="fb-card-head">
+                  <h3>Speakers</h3>
+                  <span className="msg-count">{speakers.length}</span>
+                </div>
+                <div className="ex-body">
+                  {speakers.map((sp) => (
+                    <div key={sp._id} className="ex-speaker">
+                      <b>{cleanName(sp.name)}</b>
+                      <span className="muted">
+                        {sp.expertise} — {sp.bio?.slice(0, 80)}
+                      </span>
+                    </div>
+                  ))}
+                  {speakers.length === 0 && (
+                    <p className="muted">No speakers yet.</p>
+                  )}
+                </div>
+              </div>
+              <div className="fb-card">
+                <div className="fb-card-head">
+                  <h3>Expo Details</h3>
+                </div>
+                <div className="ex-body">
+                  <p className="ex-details">
+                    <b>Category:</b> {expo.category}
+                    <br />
+                    <b>Location:</b> {expo.location}
+                    <br />
+                    <b>Status:</b> {expo.status}
+                    <br />
+                    <b>Dates:</b>{" "}
+                    {new Date(expo.startDate).toLocaleDateString()} —{" "}
+                    {new Date(expo.endDate).toLocaleDateString()}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
