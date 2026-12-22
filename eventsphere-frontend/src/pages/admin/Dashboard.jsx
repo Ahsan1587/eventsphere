@@ -130,276 +130,243 @@ export default function AdminDashboard() {
     background: "#f8fafc",
     outline: "none",
   };
+  const menu = [
+    { key: "users", label: "All Users", icon: "👥", count: users.length },
+    { key: "expos", label: "All Expos", icon: "🎪", count: expos.length },
+    { key: "apps", label: "Applications", icon: "📋", count: apps.length },
+    { key: "feedback", label: "Feedback", icon: "💬", count: feedback.length },
+  ];
   return (
-    <div className="container section">
+    <div className="admin-shell">
       <Toast msg={toast.msg} type={toast.type} />
-      <div
-        style={{
-          background: "linear-gradient(120deg,#0f172a,#b45309)",
-          color: "#fff",
-          borderRadius: 18,
-          padding: 24,
-          display: "flex",
-          justifyContent: "space-between",
-          gap: 16,
-          flexWrap: "wrap",
-          alignItems: "center",
-        }}
-      >
-        <div>
-          <h2 style={{ margin: 0, fontSize: 26, color: "#fff" }}>
-            Admin Dashboard
-          </h2>
+      <aside className="admin-sidebar">
+        <div className="admin-brand">
+          Event<span>Sphere</span>
         </div>
-        <span
-          style={{
-            background: "rgba(255,255,255,.15)",
-            padding: "8px 14px",
-            borderRadius: 20,
-            fontSize: 12,
-          }}
-        >
-          Admin View — Read Only
-        </span>
-      </div>
-      <div className="stat-grid" style={{ marginTop: 16 }}>
-        <div
-          className="stat"
-          onClick={() => setShowSection("users")}
-          style={{ cursor: "pointer", borderTop: "4px solid #3b82f6" }}
-        >
-          <b style={{ fontSize: 26 }}>
-            👥 {stats?.totalUsers || users.length || 0}
-          </b>
-          <p className="muted">Total Users — Click to View</p>
-        </div>
-        <div
-          className="stat"
-          onClick={() => setShowSection("expos")}
-          style={{ cursor: "pointer", borderTop: "4px solid #f59e0b" }}
-        >
-          <b style={{ fontSize: 26 }}>
-            🎪 {stats?.totalExpos || expos.length || 0}
-          </b>
-          <p className="muted">Total Expos — Click to View</p>
-        </div>
-        <div
-          className="stat"
-          onClick={() => setShowSection("apps")}
-          style={{ cursor: "pointer", borderTop: "4px solid #22c55e" }}
-        >
-          <b style={{ fontSize: 26 }}>
-            📋 {apps.length || stats?.totalApplications || 0}
-          </b>
-          <p className="muted">Applications — Click to View</p>
-        </div>
-        <div
-          className="stat"
-          onClick={() => setShowSection("feedback")}
-          style={{ cursor: "pointer", borderTop: "4px solid #a855f7" }}
-        >
-          <b style={{ fontSize: 26 }}>💬 {feedback.length || 0}</b>
-          <p className="muted">Feedback — Click to View</p>
-        </div>
-      </div>
-      <div className="box" style={{ marginTop: 16 }}>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <p className="admin-menu-title">MENU</p>
+        {menu.map((m) => (
           <button
-            className={showSection === "users" ? "btn" : "btn-dark"}
+            key={m.key}
+            className={
+              showSection === m.key ? "admin-link active" : "admin-link"
+            }
+            onClick={() => setShowSection(m.key)}
+          >
+            <span>
+              {m.icon} {m.label}
+            </span>
+            <span className="admin-count">{m.count}</span>
+          </button>
+        ))}
+        <button className="admin-link" onClick={load}>
+          <span>🔄 Refresh Data</span>
+        </button>
+      </aside>
+      <div className="admin-main">
+        <div className="admin-topbar">
+          <div>
+            <h2>Admin Dashboard</h2>
+            <p className="muted">Home / Dashboard / {showSection}</p>
+          </div>
+          <span className="admin-badge">Admin View — Read Only</span>
+        </div>
+        <div className="admin-stats">
+          <div
+            className="admin-stat purple"
             onClick={() => setShowSection("users")}
           >
-            All Users
-          </button>
-          <button
-            className={showSection === "apps" ? "btn" : "btn-dark"}
-            onClick={() => setShowSection("apps")}
-          >
-            All Applications ({apps.length})
-          </button>
-          <button
-            className={showSection === "feedback" ? "btn" : "btn-dark"}
-            onClick={() => setShowSection("feedback")}
-          >
-            All Feedback ({feedback.length})
-          </button>
-          <button
-            className={showSection === "expos" ? "btn" : "btn-dark"}
+            <b>{stats?.totalUsers || users.length || 0}</b>
+            <p>Total Users</p>
+          </div>
+          <div
+            className="admin-stat blue"
             onClick={() => setShowSection("expos")}
           >
-            All Expos
-          </button>
-        </div>
-      </div>
-      {showSection === "users" && (
-        <div className="box">
-          <h3>All Users ({users.length})</h3>
-          <div style={{ overflowX: "auto" }}>
-            <table className="table" style={{ minWidth: 600 }}>
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Role</th>
-                  <th>Active</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((u) => (
-                  <tr key={u._id}>
-                    <td>
-                      <b>{u.name}</b>
-                    </td>
-                    <td>{u.email}</td>
-                    <td>
-                      <span className="badge">{u.role}</span>
-                    </td>
-                    <td>{u.isActive !== false ? "✅ Yes" : "❌ No"}</td>
-                    <td>
-                      <button
-                        className={u.isActive !== false ? "btn-danger" : "btn"}
-                        style={{ padding: "7px 12px", fontSize: 13 }}
-                        onClick={() => toggleUser(u._id, u.isActive !== false)}
-                      >
-                        {u.isActive !== false ? "Deactivate" : "Activate"}
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <b>{stats?.totalExpos || expos.length || 0}</b>
+            <p>Total Expos</p>
           </div>
-          {users.length === 0 && <p className="muted">No users found.</p>}
-        </div>
-      )}
-      {showSection === "apps" && (
-        <div className="box">
-          <h3>All Applications ({apps.length})</h3>
-          <button
-            className="btn-dark"
-            onClick={load}
-            style={{ marginBottom: 10 }}
+          <div
+            className="admin-stat orange"
+            onClick={() => setShowSection("apps")}
           >
-            Refresh Applications
-          </button>
-          {apps.map((a) => (
-            <div
-              key={a._id}
-              style={{
-                padding: "12px 0",
-                borderBottom: "1px solid #eee",
-                display: "flex",
-                justifyContent: "space-between",
-                gap: 10,
-                alignItems: "center",
-              }}
-            >
-              <span>
-                <b>{a.companyName}</b> — {a.expoTitle || a.expo?.title}
-                <br />
-                <small className="muted">
-                  {a.exhibitor?.name || a.contactName} — {a.contactEmail} —{" "}
-                  {a.description}
-                </small>
-              </span>
-              <span className="badge">{a.status}</span>
-            </div>
-          ))}
-          {apps.length === 0 && <p className="muted">No applications yet.</p>}
-        </div>
-      )}
-      {showSection === "feedback" && (
-        <div className="box">
-          <h3>All Feedback / Issues ({feedback.length})</h3>
-          <button
-            className="btn-dark"
-            onClick={load}
-            style={{ marginBottom: 10 }}
+            <b>{apps.length || stats?.totalApplications || 0}</b>
+            <p>Applications</p>
+          </div>
+          <div
+            className="admin-stat red"
+            onClick={() => setShowSection("feedback")}
           >
-            Refresh Feedback
-          </button>
-          {feedback.map((f) => (
-            <div
-              key={f._id}
-              style={{ padding: "14px 0", borderBottom: "1px solid #eee" }}
-            >
-              <b>{f.subject}</b> — {f.type} —{" "}
-              <span className="badge">{f.status}</span> —{" "}
-              {f.expoTitle || f.expo?.title}
-              <br />
-              <small className="muted">
-                {f.user?.name} ({f.user?.email}) — Rating: {f.rating ?? "-"} —{" "}
-                {f.message}
-              </small>
-              {f.adminResponse && (
-                <>
-                  <br />
-                  <small>
-                    <b>Admin Reply:</b> {f.adminResponse}
-                  </small>
-                </>
-              )}
-              <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-                <input
-                  style={{ ...inp, flex: 1 }}
-                  value={reply[f._id] || ""}
-                  onChange={(e) =>
-                    setReply({ ...reply, [f._id]: e.target.value })
-                  }
-                />
-                <button className="btn" onClick={() => respondFeedback(f._id)}>
-                  Respond & Resolve
-                </button>
-              </div>
-            </div>
-          ))}
-          {feedback.length === 0 && <p className="muted">No feedback yet.</p>}
+            <b>{feedback.length || 0}</b>
+            <p>Feedback</p>
+          </div>
         </div>
-      )}
-      {showSection === "expos" && (
-        <div className="box">
-          <h3>All Expos ({expos.length})</h3>
-          {expos.map((e) => (
-            <div
-              key={e._id}
-              style={{
-                padding: "12px 0",
-                borderBottom: "1px solid #eee",
-                display: "flex",
-                justifyContent: "space-between",
-                gap: 10,
-                alignItems: "center",
-              }}
+        {showSection === "users" && (
+          <div className="admin-card">
+            <h3>All Users ({users.length})</h3>
+            <div style={{ overflowX: "auto" }}>
+              <table className="table" style={{ minWidth: 600 }}>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Active</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {users.map((u) => (
+                    <tr key={u._id}>
+                      <td>
+                        <b>{u.name}</b>
+                      </td>
+                      <td>{u.email}</td>
+                      <td>
+                        <span className="badge">{u.role}</span>
+                      </td>
+                      <td>{u.isActive !== false ? "✅ Yes" : "❌ No"}</td>
+                      <td>
+                        <button
+                          className={
+                            u.isActive !== false ? "btn-danger" : "btn"
+                          }
+                          style={{ padding: "7px 12px", fontSize: 13 }}
+                          onClick={() =>
+                            toggleUser(u._id, u.isActive !== false)
+                          }
+                        >
+                          {u.isActive !== false ? "Deactivate" : "Activate"}
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {users.length === 0 && <p className="muted">No users found.</p>}
+          </div>
+        )}
+        {showSection === "apps" && (
+          <div className="admin-card">
+            <h3>All Applications ({apps.length})</h3>
+            <button
+              className="btn-dark"
+              onClick={load}
+              style={{ marginBottom: 10 }}
             >
-              <span style={{ display: "flex", gap: 12, alignItems: "center" }}>
-                {e.bannerImage && (
-                  <img
-                    src={e.bannerImage}
-                    style={{
-                      width: 90,
-                      height: 55,
-                      objectFit: "cover",
-                      borderRadius: 8,
-                    }}
-                    alt=""
-                  />
-                )}
+              Refresh Applications
+            </button>
+            {apps.map((a) => (
+              <div key={a._id} className="admin-row">
                 <span>
-                  <b>{e.title}</b> — <span className="badge">{e.status}</span>
+                  <b>{a.companyName}</b> — {a.expoTitle || a.expo?.title}
                   <br />
                   <small className="muted">
-                    {e.location} — {e.category}
+                    {a.exhibitor?.name || a.contactName} — {a.contactEmail} —{" "}
+                    {a.description}
                   </small>
                 </span>
-              </span>
-              <Link to={`/expos/${e._id}`} className="btn-dark">
-                View →
-              </Link>
-            </div>
-          ))}
-          {expos.length === 0 && <p className="muted">No expos yet.</p>}
-        </div>
-      )}
+                <span className="badge">{a.status}</span>
+              </div>
+            ))}
+            {apps.length === 0 && <p className="muted">No applications yet.</p>}
+          </div>
+        )}
+        {showSection === "feedback" && (
+          <div className="admin-card">
+            <h3>All Feedback / Issues ({feedback.length})</h3>
+            <button
+              className="btn-dark"
+              onClick={load}
+              style={{ marginBottom: 10 }}
+            >
+              Refresh Feedback
+            </button>
+            {feedback.map((f) => (
+              <div
+                key={f._id}
+                style={{ padding: "14px 0", borderBottom: "1px solid #eee" }}
+              >
+                <b>{f.subject}</b> — {f.type} —{" "}
+                <span className="badge">{f.status}</span> —{" "}
+                {f.expoTitle || f.expo?.title}
+                <br />
+                <small className="muted">
+                  {f.user?.name} ({f.user?.email}) — Rating: {f.rating ?? "-"} —{" "}
+                  {f.message}
+                </small>
+                {f.adminResponse && (
+                  <>
+                    <br />
+                    <small>
+                      <b>Admin Reply:</b> {f.adminResponse}
+                    </small>
+                  </>
+                )}
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 8,
+                    marginTop: 10,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <input
+                    style={{ ...inp, flex: 1, minWidth: 200 }}
+                    value={reply[f._id] || ""}
+                    onChange={(e) =>
+                      setReply({ ...reply, [f._id]: e.target.value })
+                    }
+                  />
+                  <button
+                    className="btn"
+                    onClick={() => respondFeedback(f._id)}
+                  >
+                    Respond & Resolve
+                  </button>
+                </div>
+              </div>
+            ))}
+            {feedback.length === 0 && <p className="muted">No feedback yet.</p>}
+          </div>
+        )}
+        {showSection === "expos" && (
+          <div className="admin-card">
+            <h3>All Expos ({expos.length})</h3>
+            {expos.map((e) => (
+              <div key={e._id} className="admin-row">
+                <span
+                  style={{ display: "flex", gap: 12, alignItems: "center" }}
+                >
+                  {e.bannerImage && (
+                    <img
+                      src={e.bannerImage}
+                      style={{
+                        width: 90,
+                        height: 55,
+                        objectFit: "cover",
+                        borderRadius: 8,
+                      }}
+                      alt=""
+                    />
+                  )}
+                  <span>
+                    <b>{e.title}</b> — <span className="badge">{e.status}</span>
+                    <br />
+                    <small className="muted">
+                      {e.location} — {e.category}
+                    </small>
+                  </span>
+                </span>
+                <Link to={`/expos/${e._id}`} className="btn-dark">
+                  View →
+                </Link>
+              </div>
+            ))}
+            {expos.length === 0 && <p className="muted">No expos yet.</p>}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
